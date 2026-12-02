@@ -185,11 +185,11 @@ impl<D: Display + Default> ListBox<D> {
 
         let handle = check_hwnd(&self.handle, NOT_BOUND, BAD_HANDLE);
         let select_count = match wh::send_message(handle, LB_GETSELCOUNT, 0, 0) {
-            LB_ERR => usize::max_value(),
+            LB_ERR => usize::MAX,
             value => value as usize,
         };
 
-        if select_count == usize::max_value() || usize::max_value() == 0 {
+        if select_count == usize::MAX || usize::MAX == 0 {
             return Vec::new();
         }
 

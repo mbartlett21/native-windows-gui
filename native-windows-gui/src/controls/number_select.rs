@@ -97,8 +97,8 @@ impl Default for NumberSelectData {
         NumberSelectData::Int {
             value: 0,
             step: 1,
-            max: i64::max_value(),
-            min: i64::min_value(),
+            max: i64::MAX,
+            min: i64::MIN,
         }
     }
 }
@@ -326,8 +326,8 @@ impl<'a> NumberSelectBuilder<'a> {
                 *data = NumberSelectData::Int {
                     value: v,
                     step: 1,
-                    max: i64::max_value(),
-                    min: i64::min_value(),
+                    max: i64::MAX,
+                    min: i64::MIN,
                 }
             }
         }
@@ -343,8 +343,8 @@ impl<'a> NumberSelectBuilder<'a> {
                 *data = NumberSelectData::Int {
                     value: 0,
                     step: v,
-                    max: i64::max_value(),
-                    min: i64::min_value(),
+                    max: i64::MAX,
+                    min: i64::MIN,
                 }
             }
         }
@@ -361,7 +361,7 @@ impl<'a> NumberSelectBuilder<'a> {
                     value: 0,
                     step: 1,
                     max: v,
-                    min: i64::min_value(),
+                    min: i64::MIN,
                 }
             }
         }
@@ -377,7 +377,7 @@ impl<'a> NumberSelectBuilder<'a> {
                 *data = NumberSelectData::Int {
                     value: 0,
                     step: 1,
-                    max: i64::max_value(),
+                    max: i64::MAX,
                     min: v,
                 }
             }

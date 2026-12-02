@@ -859,7 +859,7 @@ mod partial_controls_test_ui {
             GridLayout::builder()
                 .parent(&data.dialog_tab)
                 .min_size([400, 150])
-                .max_size([u32::max_value(), 200])
+                .max_size([u32::MAX, 200])
                 .child(0, 0, &data.test_open_file_button)
                 .child(1, 0, &data.test_open_directory_button)
                 .child(2, 0, &data.test_save_file_button)

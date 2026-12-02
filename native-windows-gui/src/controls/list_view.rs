@@ -792,7 +792,7 @@ impl ListView {
         let handle = check_hwnd(&self.handle, NOT_BOUND, BAD_HANDLE);
         let insert = insert.into();
 
-        let row_insert = insert.index.unwrap_or(i32::max_value());
+        let row_insert = insert.index.unwrap_or(i32::MAX);
         let column_insert = insert.column_index;
         if column_insert > 0 && !self.has_item(row_insert as _, 0) {
             self.insert_item(InsertListViewItem {

@@ -74,7 +74,7 @@ impl TabsContainer {
     }
 
     /// Return the index of the currently selected tab
-    /// May return `usize::max_value()` if no tab is selected
+    /// May return `usize::MAX` if no tab is selected
     pub fn selected_tab(&self) -> usize {
         use winapi::um::commctrl::TCM_GETCURSEL;
 
