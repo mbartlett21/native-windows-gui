@@ -113,7 +113,7 @@ impl<D: Display + Default> ListBox<D> {
 
     /// Insert an item in the collection and the control.
     ///
-    /// SPECIAL behaviour! If index is `std::usize::MAX`, the item is added at the end of the collection.
+    /// SPECIAL behaviour! If index is `usize::MAX`, the item is added at the end of the collection.
     /// The method will still panic if `index > len` with every other values.
     pub fn insert(&self, index: usize, item: D) {
         use winapi::um::winuser::LB_INSERTSTRING;
@@ -123,7 +123,7 @@ impl<D: Display + Default> ListBox<D> {
         let display_os = to_utf16(&display);
 
         let mut col = self.collection.borrow_mut();
-        if index == std::usize::MAX {
+        if index == usize::MAX {
             col.push(item);
         } else {
             col.insert(index, item);

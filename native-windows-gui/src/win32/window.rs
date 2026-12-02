@@ -676,15 +676,15 @@ unsafe extern "system" fn process_events(
         }
         WM_NOTIFY => {
             let code = {
-                let notif_ptr: *mut NMHDR = mem::transmute(l);
+                let notif_ptr: *mut NMHDR = std::ptr::with_exposed_provenance_mut::<NMHDR>(l as usize);
                 (&*notif_ptr).code
             };
 
             match code {
                 TTN_GETDISPINFOW => {
-                    handle_tooltip_callback(mem::transmute::<_, *mut NMTTDISPINFOW>(l), callback)
+                    handle_tooltip_callback(std::ptr::with_exposed_provenance_mut::<NMTTDISPINFOW>(l as usize), callback)
                 }
-                _ => handle_default_notify_callback(mem::transmute::<_, *const NMHDR>(l), callback),
+                _ => handle_default_notify_callback(std::ptr::with_exposed_provenance::<NMHDR>(l as usize), callback),
             }
         }
         WM_MENUCOMMAND => {

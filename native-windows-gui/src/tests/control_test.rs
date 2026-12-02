@@ -1210,7 +1210,7 @@ fn run_combo_tests(app: &ControlsTest, _evt: Event) {
         assert_eq!(app.test_combo.set_selection_string("Blue"), Some(0));
 
         app.test_combo.insert(1, "BOO!");
-        app.test_combo.insert(std::usize::MAX, "Ahoy!!");
+        app.test_combo.insert(usize::MAX, "Ahoy!!");
         assert_eq!(app.test_combo.set_selection_string("BOO!"), Some(1));
         assert_eq!(app.test_combo.set_selection_string("Ahoy!!"), Some(6));
 
@@ -1350,7 +1350,7 @@ fn run_list_tests(app: &ControlsTest, _evt: Event) {
         );
 
         app.test_list_box1.insert(1, "BOO!");
-        app.test_list_box1.insert(std::usize::MAX, "Ahoy!!");
+        app.test_list_box1.insert(usize::MAX, "Ahoy!!");
         assert_eq!(app.test_list_box1.set_selection_string("BOO!"), Some(1));
         assert_eq!(app.test_list_box1.set_selection_string("Ahoy!!"), Some(7));
 
